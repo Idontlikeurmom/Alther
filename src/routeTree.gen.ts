@@ -10,33 +10,76 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiPublicAltherCliRouteImport } from './routes/api/public/alther-cli'
+import { Route as ApiPublicInstallPs1RouteImport } from './routes/api/public/install-ps1'
+import { Route as ApiPublicInstallShRouteImport } from './routes/api/public/install-sh'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAltherCliRoute = ApiPublicAltherCliRouteImport.update({
+  id: '/api/public/alther-cli',
+  path: '/api/public/alther-cli',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicInstallPs1Route = ApiPublicInstallPs1RouteImport.update({
+  id: '/api/public/install-ps1',
+  path: '/api/public/install-ps1',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicInstallShRoute = ApiPublicInstallShRouteImport.update({
+  id: '/api/public/install-sh',
+  path: '/api/public/install-sh',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/public/alther-cli': typeof ApiPublicAltherCliRoute
+  '/api/public/install-ps1': typeof ApiPublicInstallPs1Route
+  '/api/public/install-sh': typeof ApiPublicInstallShRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/public/alther-cli': typeof ApiPublicAltherCliRoute
+  '/api/public/install-ps1': typeof ApiPublicInstallPs1Route
+  '/api/public/install-sh': typeof ApiPublicInstallShRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/public/alther-cli': typeof ApiPublicAltherCliRoute
+  '/api/public/install-ps1': typeof ApiPublicInstallPs1Route
+  '/api/public/install-sh': typeof ApiPublicInstallShRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/api/public/alther-cli'
+    | '/api/public/install-ps1'
+    | '/api/public/install-sh'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/api/public/alther-cli'
+    | '/api/public/install-ps1'
+    | '/api/public/install-sh'
+  id:
+    | '__root__'
+    | '/'
+    | '/api/public/alther-cli'
+    | '/api/public/install-ps1'
+    | '/api/public/install-sh'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiPublicAltherCliRoute: typeof ApiPublicAltherCliRoute
+  ApiPublicInstallPs1Route: typeof ApiPublicInstallPs1Route
+  ApiPublicInstallShRoute: typeof ApiPublicInstallShRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +91,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/alther-cli': {
+      id: '/api/public/alther-cli'
+      path: '/api/public/alther-cli'
+      fullPath: '/api/public/alther-cli'
+      preLoaderRoute: typeof ApiPublicAltherCliRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/install-ps1': {
+      id: '/api/public/install-ps1'
+      path: '/api/public/install-ps1'
+      fullPath: '/api/public/install-ps1'
+      preLoaderRoute: typeof ApiPublicInstallPs1RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/install-sh': {
+      id: '/api/public/install-sh'
+      path: '/api/public/install-sh'
+      fullPath: '/api/public/install-sh'
+      preLoaderRoute: typeof ApiPublicInstallShRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiPublicAltherCliRoute: ApiPublicAltherCliRoute,
+  ApiPublicInstallPs1Route: ApiPublicInstallPs1Route,
+  ApiPublicInstallShRoute: ApiPublicInstallShRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
