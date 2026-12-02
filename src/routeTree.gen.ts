@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as EditorRouteImport } from './routes/editor'
+import { Route as ProblemsRouteImport } from './routes/problems'
 import { Route as ApiPublicAltherCliRouteImport } from './routes/api/public/alther-cli'
 import { Route as ApiPublicInstallPs1RouteImport } from './routes/api/public/install-ps1'
 import { Route as ApiPublicInstallShRouteImport } from './routes/api/public/install-sh'
@@ -17,6 +19,16 @@ import { Route as ApiPublicInstallShRouteImport } from './routes/api/public/inst
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EditorRoute = EditorRouteImport.update({
+  id: '/editor',
+  path: '/editor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProblemsRoute = ProblemsRouteImport.update({
+  id: '/problems',
+  path: '/problems',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicAltherCliRoute = ApiPublicAltherCliRouteImport.update({
@@ -37,12 +49,16 @@ const ApiPublicInstallShRoute = ApiPublicInstallShRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/editor': typeof EditorRoute
+  '/problems': typeof ProblemsRoute
   '/api/public/alther-cli': typeof ApiPublicAltherCliRoute
   '/api/public/install-ps1': typeof ApiPublicInstallPs1Route
   '/api/public/install-sh': typeof ApiPublicInstallShRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/editor': typeof EditorRoute
+  '/problems': typeof ProblemsRoute
   '/api/public/alther-cli': typeof ApiPublicAltherCliRoute
   '/api/public/install-ps1': typeof ApiPublicInstallPs1Route
   '/api/public/install-sh': typeof ApiPublicInstallShRoute
@@ -50,6 +66,8 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/editor': typeof EditorRoute
+  '/problems': typeof ProblemsRoute
   '/api/public/alther-cli': typeof ApiPublicAltherCliRoute
   '/api/public/install-ps1': typeof ApiPublicInstallPs1Route
   '/api/public/install-sh': typeof ApiPublicInstallShRoute
@@ -58,18 +76,24 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/editor'
+    | '/problems'
     | '/api/public/alther-cli'
     | '/api/public/install-ps1'
     | '/api/public/install-sh'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/editor'
+    | '/problems'
     | '/api/public/alther-cli'
     | '/api/public/install-ps1'
     | '/api/public/install-sh'
   id:
     | '__root__'
     | '/'
+    | '/editor'
+    | '/problems'
     | '/api/public/alther-cli'
     | '/api/public/install-ps1'
     | '/api/public/install-sh'
@@ -77,6 +101,8 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  EditorRoute: typeof EditorRoute
+  ProblemsRoute: typeof ProblemsRoute
   ApiPublicAltherCliRoute: typeof ApiPublicAltherCliRoute
   ApiPublicInstallPs1Route: typeof ApiPublicInstallPs1Route
   ApiPublicInstallShRoute: typeof ApiPublicInstallShRoute
@@ -89,6 +115,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/editor': {
+      id: '/editor'
+      path: '/editor'
+      fullPath: '/editor'
+      preLoaderRoute: typeof EditorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/problems': {
+      id: '/problems'
+      path: '/problems'
+      fullPath: '/problems'
+      preLoaderRoute: typeof ProblemsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/alther-cli': {
@@ -117,6 +157,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  EditorRoute: EditorRoute,
+  ProblemsRoute: ProblemsRoute,
   ApiPublicAltherCliRoute: ApiPublicAltherCliRoute,
   ApiPublicInstallPs1Route: ApiPublicInstallPs1Route,
   ApiPublicInstallShRoute: ApiPublicInstallShRoute,
