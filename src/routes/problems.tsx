@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { AlertCircle, ArrowRight, Check, CheckCircle2, Clipboard, Download, FileCode2, Github, History, LoaderCircle, ShieldCheck, Wrench } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -30,10 +30,10 @@ export const Route = createFileRoute("/problems")({
 function isDraft(value: unknown): value is RepairInput {
   if (!value || typeof value !== "object") return false;
   const draft = value as Record<string, unknown>;
-  return typeof draft.filename === "string" && typeof draft.language === "string" && typeof draft.code === "string" && typeof draft.error === "string";
+  return typeof draft["filename"] === "string" && typeof draft["language"] === "string" && typeof draft["code"] === "string" && typeof draft["error"] === "string";
 }
 
-export function ProblemsPage() {
+function ProblemsPage() {
   const { activeFile, applyRepair } = useWorkspace();
   const [filename, setFilename] = useState(activeFile.name);
   const [language, setLanguage] = useState<RepairInput["language"]>(activeFile.language as RepairInput["language"]);

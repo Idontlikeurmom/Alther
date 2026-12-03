@@ -40,17 +40,17 @@ function HomePage() {
       <div className="ocean-orbit ocean-orbit-one" aria-hidden="true" />
       <div className="ocean-orbit ocean-orbit-two" aria-hidden="true" />
 
-      <section className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-5 py-16 text-center sm:py-24">
-        <div className="logo-aura mb-7 rounded-full">
+      <section className="home-section relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-5 py-16 text-center sm:py-24">
+        <div className="home-logo logo-aura mb-7 rounded-full">
           <img src={logo.url} alt="Alther orbital logo" className="h-32 w-32 object-contain sm:h-40 sm:w-40" />
         </div>
-        <p className="mb-4 font-mono text-xs uppercase tracking-[0.32em] text-primary">The Alther language</p>
-        <h1 className="font-display text-6xl font-semibold tracking-[-0.055em] text-foreground sm:text-8xl">Alther</h1>
-        <p className="mt-5 max-w-xl text-balance text-xl font-medium tracking-tight text-foreground/90 sm:text-2xl">
+        <p className="home-kicker mb-4 font-mono text-xs uppercase tracking-[0.32em] text-primary">The Alther language</p>
+        <h1 className="home-title font-display text-6xl font-semibold tracking-[-0.055em] text-foreground sm:text-8xl">Alther</h1>
+        <p className="home-slogan mt-5 max-w-xl text-balance text-xl font-medium tracking-tight text-foreground/90 sm:text-2xl">
           Create anything. Code simply.
         </p>
 
-        <div className="mt-11 w-full max-w-2xl">
+        <div className="home-install mt-11 w-full max-w-2xl">
           <div className="mb-2.5 flex items-center justify-between px-1 text-left">
             <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Windows PowerShell</span>
             <span className="font-mono text-[11px] text-muted-foreground">v{ALTHER_VERSION}</span>

@@ -200,6 +200,40 @@
   50% { box-shadow: 0 0 0 14px oklch(0.74 0.15 221 / 0.04); }
 }
 
+@media (max-height: 700px) and (min-width: 640px) {
+  .home-section {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .home-logo {
+    margin-bottom: 0.75rem;
+  }
+
+  .home-logo img {
+    width: 7rem;
+    height: 7rem;
+  }
+
+  .home-kicker {
+    margin-bottom: 0.5rem;
+  }
+
+  .home-title {
+    font-size: 4.5rem;
+    line-height: 1;
+  }
+
+  .home-slogan {
+    margin-top: 0.75rem;
+    font-size: 1.25rem;
+  }
+
+  .home-install {
+    margin-top: 1.5rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

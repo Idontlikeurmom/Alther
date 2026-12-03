@@ -32,7 +32,7 @@ function safeGatewayMessage(error: GatewayError): string {
   if (error.code === "payment_required") {
     return "AI repair is paused because the workspace needs credits. Your submitted code is unchanged.";
   }
-  if (error.code === "rate_limit_exceeded") {
+  if (error.code === "rate_limited") {
     return "The AI service is busy right now. Wait a moment, then submit the same report again.";
   }
   if (error.code === "permission_denied" || error.code === "authentication_error") {
@@ -72,9 +72,6 @@ export const repairCodeWithAI = createServerFn({ method: "POST" })
         if (event.type === "response.output_text.done") output = event.text;
         if (event.type === "response.refusal.delta") refusal += event.delta;
         if (event.type === "response.refusal.done") refusal = event.refusal;
-        if (event.type === "response.failed" || event.type === "error") {
-          throw new Error("The model ended the repair before producing a complete result.");
-        }
       }
 
       if (refusal) return { ok: false, error: refusal };

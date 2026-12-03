@@ -31,7 +31,7 @@ const DEFAULT_FILE: WorkspaceFile = {
   id: "main-al",
   name: "main.al",
   language: "Alther",
-  content: `// Welcome to Alther\n// C++ structure with Python and Lua simplicity.\n\nfn greet(string name) {\n  return "Hello, {name}!";\n}\n\nauto message = greet("developer");\nprint(message);\n\nfor (int i = 1; i <= 3; i++) {\n  print("Orbit {i} complete");\n}`,
+    content: `// Welcome to Alther\n// C++ structure with Python and Lua simplicity.\n\nfn greet(name) {\n  return "Hello, {name}!";\n}\n\nauto message = greet("developer");\nprint(message);\n\nfor (int i = 1; i <= 3; i++) {\n  print("Orbit {i} complete");\n}`, 
 };
 
 export function languageForFilename(filename: string): string {
@@ -56,11 +56,11 @@ function isWorkspaceFile(value: unknown): value is WorkspaceFile {
   if (!value || typeof value !== "object") return false;
   const file = value as Record<string, unknown>;
   return (
-    typeof file.id === "string" &&
-    typeof file.name === "string" &&
-    typeof file.language === "string" &&
-    typeof file.content === "string" &&
-    REPAIR_LANGUAGES.includes(file.language as (typeof REPAIR_LANGUAGES)[number])
+    typeof file["id"] === "string" &&
+    typeof file["name"] === "string" &&
+    typeof file["language"] === "string" &&
+    typeof file["content"] === "string" &&
+    REPAIR_LANGUAGES.includes(file["language"] as (typeof REPAIR_LANGUAGES)[number])
   );
 }
 
@@ -126,7 +126,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const applyRepair = useCallback((repair: RepairApplication) => {
-    const existing = files.find((file) => file.id === repair.fileId) ?? files.find((file) => file.name === repair.filename);
+    const existing = files.find((file) => file.name === repair.filename) ?? files.find((file) => file.id === repair.fileId);
     const repairedId = existing?.id ?? repair.fileId ?? `file-${crypto.randomUUID()}`;
     setFiles((current) => {
       const currentExisting = current.find((file) => file.id === repairedId);

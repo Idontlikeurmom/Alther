@@ -33,3 +33,4 @@ use the editor.
 - Keep the Alther lexer, parser, interpreter, and AI runtime under `src/lib/alther/` pure TypeScript with no DOM dependencies so it runs identically in tests and browser.
 - Dynamically import `three` inside `Viewport3D`'s `useEffect` so SSR never evaluates WebGL or browser-only code.
 - Serve the PowerShell installer, shell installer, and standalone CLI runtime from `src/routes/api/public/*` via `src/lib/alther/cli-bundle.ts` so terminal installs work without site auth once published.
+- Route AI code repair through the Gateway SDK's streamed, strict structured responses and apply accepted output through the shared workspace provider so the Problems page and editor never diverge.

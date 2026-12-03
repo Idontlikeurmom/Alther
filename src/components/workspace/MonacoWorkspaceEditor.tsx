@@ -1,10 +1,11 @@
 import Editor, { loader, type OnMount } from "@monaco-editor/react";
 import * as monaco from "monaco-editor";
-import EditorWorker from "monaco-editor/esm/vs/editor/editor.worker?worker";
-import CssWorker from "monaco-editor/esm/vs/language/css/css.worker?worker";
-import HtmlWorker from "monaco-editor/esm/vs/language/html/html.worker?worker";
-import JsonWorker from "monaco-editor/esm/vs/language/json/json.worker?worker";
-import TsWorker from "monaco-editor/esm/vs/language/typescript/ts.worker?worker";
+import { useEffect, useRef } from "react";
+import EditorWorker from "monaco-editor/editor/editor.worker.js?worker";
+import CssWorker from "monaco-editor/language/css/css.worker.js?worker";
+import HtmlWorker from "monaco-editor/language/html/html.worker.js?worker";
+import JsonWorker from "monaco-editor/language/json/json.worker.js?worker";
+import TsWorker from "monaco-editor/language/typescript/ts.worker.js?worker";
 
 self.MonacoEnvironment = {
   getWorker(_workerId, label) {
@@ -38,7 +39,6 @@ function registerAlther(instance: typeof monaco) {
   instance.languages.register({ id: "alther", extensions: [".al"], aliases: ["Alther"] });
   instance.languages.setMonarchTokensProvider("alther", {
     keywords: ["fn", "struct", "class", "auto", "let", "int", "float", "string", "bool", "if", "else", "for", "in", "while", "return", "break", "continue", "true", "false", "null", "self"],
-    operators: ["=", "+", "-", "*", "/", "%", "**", "==", "!=", "<", ">", "<=", ">=", "&&", "||", "!", "+=", "-=", "++", "--", "=>", "::"],
     tokenizer: {
       root: [
         [/\/\/.*$/, "comment"],
@@ -48,7 +48,7 @@ function registerAlther(instance: typeof monaco) {
         [/\d+(\.\d+)?/, "number"],
         [/"/, { token: "string.quote", bracket: "@open", next: "@string" }],
         [/[{}()[\]]/, "@brackets"],
-        [/@operators/, "operator"],
+        [/[=+\-*/%!<>&|]+/, "operator"],
       ],
       comment: [
         [/[^/*]+/, "comment"],
@@ -105,9 +105,24 @@ interface MonacoWorkspaceEditorProps {
 }
 
 export default function MonacoWorkspaceEditor({ fileId, filename, language, value, onChange, onRun }: MonacoWorkspaceEditorProps) {
+  const editorRef = useRef<Parameters<OnMount>[0] | null>(null);
+  const onRunRef = useRef(onRun);
+  onRunRef.current = onRun;
+
+  useEffect(() => {
+    const editor = editorRef.current;
+    if (editor && editor.getValue() !== value) {
+      editor.pushUndoStop();
+      editor.setValue(value);
+      editor.setPosition({ lineNumber: 1, column: 1 });
+    }
+  }, [fileId, value]);
+
   const handleMount: OnMount = (editor, instance) => {
+    editorRef.current = editor;
+    if (editor.getValue() !== value) editor.setValue(value);
     editor.focus();
-    editor.addCommand(instance.KeyMod.CtrlCmd | instance.KeyCode.Enter, onRun);
+    editor.addCommand(instance.KeyMod.CtrlCmd | instance.KeyCode.Enter, () => onRunRef.current());
   };
 
   return (
